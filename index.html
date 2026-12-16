@@ -616,6 +616,8 @@
 <div class="card"><h2>💞 Tebak Isi Hati</h2><div class="box" id="thQ"></div><div id="thOpt" class="row-actions"></div></div>
 <div class="card"><h2>🃏 Truth or Dare</h2><div class="box" id="tdCard">Pilih level, lalu kartunya terbuka.</div><div class="row-actions" id="tdBtns"></div></div>
 </div>
+<div class="card" style="margin-top:16px"><style>#dtBox .clue{padding:12px;margin:8px 0;border-radius:12px;background:var(--surface-soft);border:1px solid var(--border)}#dtBox .foto{text-align:center;transform:rotate(-1deg)}#dtBox .foto span{font-size:52px;display:block}</style>
+<h2>🕵️ Detektif Cinta</h2><div id="dtBox" aria-live="polite"></div></div>
 </section>
 
     <!-- TAB 5: PENGATURAN -->
@@ -658,7 +660,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const DEFAULT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxZJPhaYse2ynsgt-e6OFsmIXdyPFdJ04e3ss5aR_6t-VFVXvAkZZvRCGfJPjwFxiKN/exec';
+    const DEFAULT_SCRIPT_URL = '';
     const DEFAULT_GEMINI_API_KEY = '';
     const STORAGE_KEY = 'couple_playbook_v3_state';
 
@@ -1515,6 +1517,66 @@ if(ans===null){ans=i;note='Oper HP. ';}else{const ok=i===ans;if(ok)score[guesser
 th();
 MOST_LIKELY_LIST.push('Siapa yang paling gampang ketiduran saat nonton?','Siapa yang paling boros jajan?','Siapa yang paling sering lupa tanggal?','Siapa yang paling duluan minta maaf?','Siapa yang paling lama siap-siap?','Siapa yang paling berisik saat tidur?');
 SCENARIO_LIST.push('Terjebak macet 2 jam, apa yang kalian mainkan?','Dapat libur mendadak besok, mau ke mana?','Harus masak hanya dengan tiga bahan, masak apa?','Kalian jadi pemilik toko sehari, jual apa?','Ponsel mati seharian, bagaimana mengisinya?');
+})();
+</script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const C=(t,x,f)=>({title:t,text:x,icon:f||''});
+const BASE=[
+{id:'b1',type:'Romantis',title:'Surat Tanpa Nama',story:'Nadia menemukan surat cinta di bukunya setelah nongkrong di kedai kopi dekat kos. Siapa penulisnya?',suspects:['Raka, barista','Bayu, teman kampus','Dimas, tetangga kos'],answer:0,clues:[C('Surat','Ditulis tinta hijau: "Semoga kopi tanpa gulamu selalu menemani."'),C('Tiket kereta','Bayu berada di Surabaya sepanjang hari itu.','🎫'),C('Obrolan','Dimas mengira Nadia hanya suka teh yang sangat manis.'),C('Foto meja kasir','Pulpen hijau terselip di celemek Raka.','🖊️')],explain:'Penulis tahu pesanan kopi Nadia dan memakai tinta hijau. Bayu di luar kota, Dimas tak tahu seleranya.'},
+{id:'b2',type:'Keluarga',title:'Cincin Sebelum Lamaran',story:'Cincin lamaran hilang dari meja pukul 17.00. Tidak ada orang luar di rumah sore itu.',suspects:['Tante Mira','Rio, adik','Lala, fotografer'],answer:1,clues:[C('Kotak cincin','Ada jejak tepung di tutupnya.','💍'),C('Struk taksi','Tante Mira baru tiba pukul 18.00.','🧾'),C('Kamera Lala','Foto berjam menunjukkan Lala di taman pukul 16.30 sampai 17.30.','📷'),C('Catatan dapur','"Kue kejutan sudah diisi. Jangan dipotong dulu! R."','🎂')],explain:'Rio yang memanggang kue. Ia menyelipkan cincin ke dalamnya sebagai kejutan.'},
+{id:'b3',type:'Pembunuhan',title:'Teh Terakhir di Vila Kenanga',story:'Pak Hendra ditemukan meninggal diracun sekitar pukul 21.00. Tehnya diseduh pukul 20.30.',suspects:['Ratna, sekretaris','Anton, keponakan','Bu Wati, koki'],answer:1,clues:[C('Catatan korban','"Besok wasiat kuubah. Anton harus belajar mandiri."'),C('Buku jaga','Bu Wati pulang pukul 19.00 dan tidak kembali.','📒'),C('Rekaman rapat','Ratna rapat video dari kota lain pukul 20.00 sampai 21.30.','💻'),C('Struk tol','Anton mengaku tiba pukul 22.00, padahal keluar tol dekat vila pukul 20.15.','🧾')],explain:'Anton berbohong soal jam tiba, punya motif warisan, dan hanya dia yang bisa berada di vila saat teh diseduh.'}];
+
+const D=state.detective=state.detective||{extra:[],done:[],active:null};
+const save=()=>saveLocalState();
+let busy=false;
+const solved=id=>D.done.some(h=>h.case.id===id);
+const pool=()=>(D.extra.length?D.extra:BASE).filter(c=>!solved(c.id));
+const btn=(a,label,cls='btn-soft')=>`<button class="btn ${cls}" data-a="${a}">${label}</button>`;
+const clue=c=>`<div class="clue ${c.icon?'foto':''}">${c.icon?`<span>${E(c.icon)}</span>`:''}<b>${E(c.title)}</b><br>${E(c.text)}</div>`;
+
+function render(){
+ const a=D.active; let h='';
+ if(a){const c=a.case, end=a.end;
+  h=`<h3>${E(c.title)} (${E(c.type)})</h3><p>${E(c.story)}</p>`+c.clues.slice(0,end?99:a.open).map(clue).join('');
+  if(!end){h+=`<div class="row-actions">${a.open<c.clues.length?btn('clue','Buka petunjuk'):''}</div><p><b>Siapa pelakunya?</b> Sisa kesempatan: ${2-a.wrong.length}</p><div class="row-actions">`+c.suspects.map((s,i)=>a.wrong.includes(i)?'':btn('g'+i,E(s),'btn-primary')).join('')+'</div>';}
+  else h+=`<div class="clue"><b>${a.won?'Kasus terpecahkan!':'Belum berhasil.'}</b> Jawaban: ${E(c.suspects[c.answer])}. ${E(c.explain)}</div>`;
+  h+=`<div class="row-actions">${btn('back','Kembali ke daftar')}</div>`;
+ }else{
+  const p=pool();
+  h='<p>Pilih kasus, buka petunjuk, lalu diskusikan berdua.</p><div class="row-actions">'+p.map(c=>btn('o'+c.id,`${E(c.title)} (${E(c.type)})`,'btn-primary')).join('')+'</div>'+(p.length?'':'<p>Semua kasus sudah selesai. Buat kasus baru.</p>')+`<div class="row-actions">${btn('new',busy?'AI sedang menyusun...':'✨ Refresh kasus (AI)')}</div><h3>Riwayat</h3>`+(D.done.length?D.done.map((r,i)=>`<div class="clue">${r.won?'✅':'❌'} ${E(r.case.title)}, ${E(r.date)}<div class="row-actions">${btn('r'+i,'Lihat lagi')}${btn('d'+i,'Hapus')}</div></div>`).join(''):'<p>Belum ada kasus yang diselesaikan.</p>');
+ }
+ $('dtBox').innerHTML=h;
+}
+const valid=c=>c&&c.title&&c.story&&c.explain&&Array.isArray(c.suspects)&&c.suspects.length===3&&[0,1,2].includes(c.answer)&&Array.isArray(c.clues)&&c.clues.length>=4&&c.clues.every(x=>x&&x.title&&x.text);
+async function fresh(){
+ if(busy)return;
+ if(!state.settings.geminiApiKey){showToast('Isi API key Gemini di Pengaturan dulu');return;}
+ busy=true;render();
+ try{
+  const old=D.done.map(r=>r.case.title).slice(-15).join(', ');
+  const res=await callGeminiJson(`Buat 3 kasus detektif berbahasa Indonesia untuk pasangan: satu Romantis, satu Kehilangan, satu Pembunuhan (tanpa detail sadis). Jangan ulangi judul: ${old}. Setiap kasus punya latar, 3 tersangka, 4 sampai 5 petunjuk yang adil dan bila digabung hanya mengarah ke satu pelaku. Sebagian petunjuk berupa gambar (icon diisi 1 emoji), sisanya catatan (icon kosong). Posisi jawaban acak. Balas JSON: {"cases":[{"type":"","title":"","story":"","suspects":["","",""],"answer":0,"clues":[{"title":"","text":"","icon":""}],"explain":""}]}`);
+  const list=(res.cases||[]).filter(valid).map((c,i)=>({...c,id:'ai'+Date.now()+i}));
+  if(!list.length)throw new Error('format kasus tidak sesuai');
+  D.extra=list;save();
+ }catch(err){showToast('Gagal membuat kasus: '+err.message);}
+ busy=false;render();
+}
+$('dtBox').onclick=e=>{
+ const k=e.target.closest('[data-a]')?.dataset.a;if(!k)return;
+ const a=D.active,v=k.slice(1);
+ if(k==='new')return fresh();
+ if(k==='back')D.active=null;
+ else if(k==='clue')a.open++;
+ else if(k[0]==='g'){const i=+v,won=i===a.case.answer;if(!won)a.wrong.push(i);if(won||a.wrong.length>=2){a.end=true;a.won=won;D.done.unshift({case:a.case,won,date:getTodayKey()});}else showToast('Belum tepat, cek petunjuk lagi');}
+ else if(k[0]==='o')D.active={case:pool().find(c=>c.id===v),open:1,wrong:[]};
+ else if(k[0]==='r'){const r=D.done[+v];D.active={case:r.case,won:r.won,end:true,open:9,wrong:[]};}
+ else if(k[0]==='d'){if(!confirm('Hapus riwayat kasus ini?'))return;D.done.splice(+v,1);}
+ save();render();
+};
+render();
 })();
 </script>
 </body>
