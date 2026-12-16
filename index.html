@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#e05a47" />
+  <link rel="manifest" href="./manifest.json" />
   <title>Couple Playbook — Ruang Bahagia Kita</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -309,6 +311,14 @@
 
     .btn-soft:hover { background: var(--bg-warm); }
 
+    .btn-danger {
+      background: #fff1f0;
+      color: #b42318;
+      border: 1px solid #fecdca;
+    }
+
+    .btn-danger:hover { background: #fee4e2; }
+
     .btn-sm { padding: 7px 12px; font-size: 12px; }
 
     .row-actions {
@@ -331,6 +341,14 @@
     .status-done {
       background: #e3f5ee;
       color: var(--sage);
+    }
+
+    .daily-box {
+      padding: 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #fff6ee, #ffece8);
+      border: 1px solid #f3d4c4;
+      margin-bottom: 14px;
     }
 
     .toast {
@@ -365,7 +383,7 @@
         <div class="brand-badge">💕</div>
         <div>
           <div class="brand-font" style="font-weight:700; font-size:18px;">Couple Playbook</div>
-          <div style="font-size:12px; color:var(--muted);">Obrolan, Kuis, Tantangan, Scrapbook &amp; Mini Games</div>
+          <div style="font-size:12px; color:var(--muted);">Obrolan, Kuis &amp; Tantangan Harian AI, Scrapbook &amp; Mini Games</div>
         </div>
       </div>
 
@@ -381,12 +399,12 @@
 
     <section class="hero">
       <div>
-        <span class="hero-tag">✨ Ruang Tumbuh &amp; Tertawa Bersama</span>
+        <span class="hero-tag">✨ Ruang Tumbuh, AI Harian &amp; Tawa Bersama</span>
         <h1 id="heroCoupleTitle">Kisah Hangat Kita Berdua</h1>
-        <p id="heroSubtitle">Mulai dari obrolan mendalam sampai tawa receh, tantangan seru, kuis tebak-tebakan, hingga album kenangan foto yang tersimpan rapi di Google Drive &amp; Sheets.</p>
+        <p id="heroSubtitle">Nikmati kuis &amp; tantangan harian otomatis, kartu obrolan mendalam sampai receh, serta scrapbook kenangan yang bisa diedit dan dihapus kapan saja.</p>
         <div class="row-actions" style="margin-top:16px;">
-          <button class="btn btn-primary" onclick="switchTab('questions')">💬 Mulai Obrolan Hari Ini</button>
-          <button class="btn btn-soft" onclick="switchTab('scrapbook')">📸 Tambah Kenangan Foto</button>
+          <button class="btn btn-primary" onclick="switchTab('questions')">💬 Kuis &amp; Obrolan Hari Ini</button>
+          <button class="btn btn-soft" onclick="switchTab('scrapbook')">📸 Kelola Scrapbook</button>
         </div>
       </div>
 
@@ -403,14 +421,14 @@
     </section>
 
     <nav class="tabs" aria-label="Navigasi Utama">
-      <button class="tab-btn active" data-tab="questions" onclick="switchTab('questions')">💬 Obrolan &amp; Kuis</button>
-      <button class="tab-btn" data-tab="challenges" onclick="switchTab('challenges')">🎯 Tantangan</button>
+      <button class="tab-btn active" data-tab="questions" onclick="switchTab('questions')">💬 Obrolan &amp; Kuis AI</button>
+      <button class="tab-btn" data-tab="challenges" onclick="switchTab('challenges')">🎯 Tantangan Harian</button>
       <button class="tab-btn" data-tab="scrapbook" onclick="switchTab('scrapbook')">📸 Scrapbook</button>
       <button class="tab-btn" data-tab="games" onclick="switchTab('games')">🎲 Mini Games</button>
-      <button class="tab-btn" data-tab="settings" onclick="switchTab('settings')">⚙️ Koneksi &amp; Profil</button>
+      <button class="tab-btn" data-tab="settings" onclick="switchTab('settings')">⚙️ Koneksi &amp; AI</button>
     </nav>
 
-    <!-- TAB 1: OBROLAN & KUIS -->
+    <!-- TAB 1: OBROLAN & KUIS AI -->
     <section id="panel-questions" class="panel active">
       <div class="grid-2">
         <div class="card">
@@ -453,10 +471,15 @@
         </div>
 
         <div class="card">
-          <h2 style="margin:0 0 8px; font-size:20px;">Kuis "Seberapa Kenal Kamu?"</h2>
-          <p style="margin:0 0 14px; font-size:14px; color:var(--muted);">Jawab bareng lalu simpan skor kalian ke Google Sheets.</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <div>
+              <h2 style="margin:0; font-size:20px;">Kuis Harian Pasangan</h2>
+              <div style="font-size:12px; color:var(--muted);" id="dailyQuizMeta">Edisi Hari Ini</div>
+            </div>
+            <button class="btn btn-soft btn-sm" id="genQuizAiBtn" onclick="generateDailyQuiz(true)">✨ Buat Kuis AI Baru</button>
+          </div>
 
-          <div id="quizContainer"></div>
+          <div id="quizContainer" style="margin-top:12px;"></div>
 
           <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border);">
             <h3 style="margin:0 0 8px; font-size:15px;">Riwayat Skor Kuis</h3>
@@ -466,8 +489,20 @@
       </div>
     </section>
 
-    <!-- TAB 2: TANTANGAN -->
+    <!-- TAB 2: TANTANGAN HARIAN -->
     <section id="panel-challenges" class="panel">
+      <div class="daily-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span class="pill" style="background:#fff; color:var(--accent-dark);">🌟 Tantangan Otomatis Hari Ini</span>
+          <button class="btn btn-primary btn-sm" id="genChallengeAiBtn" onclick="generateDailyChallenge(true)">✨ Buat Tantangan AI Baru</button>
+        </div>
+        <h3 id="dailyChallengeTitle" style="margin:10px 0 4px; font-size:19px;">Memuat tantangan harian...</h3>
+        <p id="dailyChallengeDetail" style="margin:0; font-size:14px; color:var(--muted);"></p>
+        <div class="row-actions">
+          <button class="btn btn-soft btn-sm" onclick="adoptDailyChallenge()">➕ Masukkan ke Daftar Misi</button>
+        </div>
+      </div>
+
       <div class="grid-2">
         <div class="card">
           <h2 style="margin:0 0 8px; font-size:20px;">Buat Tantangan Baru</h2>
@@ -496,12 +531,20 @@
       </div>
     </section>
 
-    <!-- TAB 3: SCRAPBOOK -->
+    <!-- TAB 3: SCRAPBOOK (TAMBAH, EDIT & HAPUS) -->
     <section id="panel-scrapbook" class="panel">
-      <div class="card" style="margin-bottom:20px;">
-        <h2 style="margin:0 0 6px; font-size:20px;">Tambah Halaman Scrapbook</h2>
-        <p style="margin:0 0 12px; font-size:13px; color:var(--muted);">Foto otomatis dikompres di browser lalu diunggah ke folder Google Drive kalian.</p>
-        <form onsubmit="handleAddMemory(event)">
+      <div class="card" id="scrapbookFormCard" style="margin-bottom:20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <h2 id="scrapbookFormTitle" style="margin:0 0 6px; font-size:20px;">Tambah Halaman Scrapbook</h2>
+          <button type="button" class="btn btn-soft btn-sm" id="cancelEditMemoryBtn" style="display:none;" onclick="cancelEditMemory()">Batal Edit</button>
+        </div>
+        <p style="margin:0 0 12px; font-size:13px; color:var(--muted);">Foto otomatis dikompres di browser lalu disimpan ke folder Google Drive kalian.</p>
+
+        <form id="memoryForm" onsubmit="handleSaveMemory(event)">
+          <input type="hidden" id="editMemoryId" value="" />
+          <input type="hidden" id="editMemoryPhotoUrl" value="" />
+          <input type="hidden" id="editMemoryPhotoFileId" value="" />
+
           <div class="grid-2">
             <div>
               <label for="memTitle">Judul Kenangan</label>
@@ -529,7 +572,7 @@
             </div>
           </div>
 
-          <label for="memPhoto">Pilih Foto</label>
+          <label for="memPhoto">Pilih Foto (Kosongkan saat edit jika tetap pakai foto lama)</label>
           <input id="memPhoto" type="file" accept="image/*" />
 
           <label for="memStory">Cerita Kenangan</label>
@@ -572,12 +615,15 @@
     <!-- TAB 5: PENGATURAN -->
     <section id="panel-settings" class="panel">
       <div class="card">
-        <h2 style="margin:0 0 6px; font-size:20px;">Koneksi Google Apps Script &amp; Profil Pasangan</h2>
-        <p style="margin:0 0 14px; font-size:13px; color:var(--muted);">Tempelkan URL Web App hasil deploy dari Google Apps Script agar data tersimpan otomatis di Google Sheets dan foto tersimpan di Google Drive.</p>
+        <h2 style="margin:0 0 6px; font-size:20px;">Koneksi Google Apps Script, AI &amp; Profil Pasangan</h2>
+        <p style="margin:0 0 14px; font-size:13px; color:var(--muted);">Jika Gemini API Key diisi, kuis &amp; tantangan harian dibuat oleh AI Gemini; jika dikosongkan, aplikasi otomatis memakai generator harian bawaan.</p>
 
         <form onsubmit="handleSaveSettings(event)">
           <label for="cfgScriptUrl">URL Web App Google Apps Script</label>
           <input id="cfgScriptUrl" type="url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" />
+
+          <label for="cfgGeminiKey">Gemini API Key (Opsional untuk Kuis &amp; Tantangan AI)</label>
+          <input id="cfgGeminiKey" type="password" placeholder="AIzaSy..." />
 
           <label for="cfgPin">PIN Pasangan (Opsional, samakan dengan SHARED_PIN di Code.gs)</label>
           <input id="cfgPin" type="password" placeholder="Kosongkan jika tidak memakai PIN" />
@@ -596,6 +642,7 @@
           <div class="row-actions">
             <button type="submit" class="btn btn-primary">💾 Simpan Pengaturan</button>
             <button type="button" class="btn btn-soft" onclick="initWorkspaceRemote()">🗂️ Cek &amp; Buat Tab/Folder Otomatis</button>
+            <button type="button" class="btn btn-soft" onclick="refreshServiceWorkerCache()">♻️ Perbarui Cache Aplikasi</button>
           </div>
         </form>
       </div>
@@ -605,12 +652,14 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const DEFAULT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzKCaJkwoNfbGTgLckRjHYEp3G7oaX6z_ORfA6TqfoDBeq4VkAJC4-l_3axvS4OaeHz/exec';
-    const STORAGE_KEY = 'couple_playbook_v2_state';
+    const DEFAULT_SCRIPT_URL = '';
+    const DEFAULT_GEMINI_API_KEY = '';
+    const STORAGE_KEY = 'couple_playbook_v3_state';
 
     const SEED_DATA = {
       settings: {
         scriptUrl: DEFAULT_SCRIPT_URL,
+        geminiApiKey: DEFAULT_GEMINI_API_KEY,
         pin: '',
         coupleNames: 'Kamu &amp; Pasangan',
         anniversaryDate: '2025-02-14'
@@ -632,18 +681,37 @@
           story: 'Catatan pembuka buku kenangan kita. Mulai hari ini setiap momen kecil dan besar bisa kita simpan di sini.',
           mood: '🥰 Penuh Cinta',
           tags: 'awal-cerita, bahagia',
-          photoUrl: ''
+          photoUrl: '',
+          photoFileId: ''
         }
       ],
       quiz: [
         { id: 'qz1', player: 'Pasangan', score: 3, total: 3, summary: 'Sempurna! Hafal banget detail kecilnya.', createdAt: '2026-02-14' }
-      ]
+      ],
+      daily: {
+        dateKey: '',
+        quizQuestions: [],
+        challenge: null
+      }
     };
 
-    const QUIZ_BANK = [
-      { q: 'Apa makanan comfort food favorit pasanganmu saat capek?', options: ['Mie / kuah hangat', 'Nasi goreng / ayam geprek', 'Camilan manis &amp; kopi'], ans: 0 },
-      { q: 'Waktu terbaik untuk ngobrol panjang bagi pasanganmu?', options: ['Pagi hari sambil sarapan', 'Malam hari sebelum tidur', 'Saat perjalanan jauh'], ans: 1 },
-      { q: 'Bahasa cinta yang paling cepat bikin mood-nya naik?', options: ['Waktu berkualitas berdua', 'Pujian &amp; apresiasi tulus', 'Bantuan kecil &amp; kejutan'], ans: 0 }
+    const FALLBACK_QUIZ_POOL = [
+      [
+        { q: 'Apa makanan comfort food favorit pasanganmu saat capek?', options: ['Mie / kuah hangat', 'Nasi goreng / ayam geprek', 'Camilan manis &amp; kopi'], ans: 0 },
+        { q: 'Waktu terbaik untuk ngobrol panjang bagi pasanganmu?', options: ['Pagi hari sambil sarapan', 'Malam hari sebelum tidur', 'Saat perjalanan jauh'], ans: 1 },
+        { q: 'Bahasa cinta yang paling cepat bikin mood-nya naik?', options: ['Waktu berkualitas berdua', 'Pujian &amp; apresiasi tulus', 'Bantuan kecil &amp; kejutan'], ans: 0 }
+      ],
+      [
+        { q: 'Kalau liburan dadakan 1 hari, tujuan yang paling disukai pasanganmu?', options: ['Tempat kopi &amp; kuliner santai', 'Pemandangan alam / bukit / pantai', 'Keliling kota &amp; foto-foto'], ans: 1 },
+        { q: 'Kebiasaan kecil apa yang paling sering bikin pasanganmu tersenyum?', options: ['Pesan perhatian di sela kesibukan', 'Lelucon receh dadakan', 'Ditemani diam sambil santai'], ans: 0 },
+        { q: 'Minuman apa yang paling sering dipesan pasanganmu saat bersantai?', options: ['Kopi / latte hangat', 'Teh / matcha / cokelat', 'Air mineral / jus segar'], ans: 1 }
+      ]
+    ];
+
+    const FALLBACK_CHALLENGE_POOL = [
+      { category: 'Quality Time', title: 'Sesi Apresiasi 3 Hal Manis', detail: 'Sebutkan masing-masing 3 hal spesifik yang kalian syukuri dari pasangan minggu ini tanpa saling memotong.' },
+      { category: 'Di Rumah', title: 'Racik Minuman Spesial Untuk Pasangan', detail: 'Buat kopi, teh, atau camilan dengan nama unik ala kafe kalian lalu sajikan dengan catatan kecil.' },
+      { category: 'Mini Dare', title: 'Tiru Ekspresi Foto Favorit', detail: 'Pilih satu foto lama kalian lalu tirukan pose dan ekspresinya dalam 3 hitungan.' }
     ];
 
     const MOST_LIKELY_LIST = [
@@ -666,13 +734,24 @@
     let mostLikelyIdx = 0;
     let scenarioIdx = 0;
 
+    function getTodayKey() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    function getDaySeedNumber() {
+      const key = getTodayKey().replace(/-/g, '');
+      return Number(key) || 1;
+    }
+
     function loadLocalState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return JSON.parse(JSON.stringify(SEED_DATA));
         const parsed = JSON.parse(raw);
         return Object.assign({}, JSON.parse(JSON.stringify(SEED_DATA)), parsed, {
-          settings: Object.assign({}, SEED_DATA.settings, parsed.settings || {})
+          settings: Object.assign({}, SEED_DATA.settings, parsed.settings || {}),
+          daily: Object.assign({}, SEED_DATA.daily, parsed.daily || {})
         });
       } catch (e) {
         return JSON.parse(JSON.stringify(SEED_DATA));
@@ -718,9 +797,149 @@
       document.getElementById('daysTogether').textContent = diffDays.toLocaleString('id-ID') + ' Hari';
 
       document.getElementById('cfgScriptUrl').value = state.settings.scriptUrl || '';
+      document.getElementById('cfgGeminiKey').value = state.settings.geminiApiKey || '';
       document.getElementById('cfgPin').value = state.settings.pin || '';
       document.getElementById('cfgNames').value = state.settings.coupleNames || '';
       document.getElementById('cfgAnniv').value = state.settings.anniversaryDate || '2025-02-14';
+    }
+
+    function getActiveQuizBank() {
+      if (state.daily.dateKey === getTodayKey() && Array.isArray(state.daily.quizQuestions) && state.daily.quizQuestions.length) {
+        return state.daily.quizQuestions;
+      }
+      const idx = getDaySeedNumber() % FALLBACK_QUIZ_POOL.length;
+      return FALLBACK_QUIZ_POOL[idx];
+    }
+
+    function getActiveDailyChallenge() {
+      if (state.daily.dateKey === getTodayKey() && state.daily.challenge && state.daily.challenge.title) {
+        return state.daily.challenge;
+      }
+      const idx = getDaySeedNumber() % FALLBACK_CHALLENGE_POOL.length;
+      return FALLBACK_CHALLENGE_POOL[idx];
+    }
+
+    async function callGeminiJson(promptText) {
+      const apiKey = (state.settings.geminiApiKey || '').trim();
+      if (!apiKey) return null;
+
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: promptText }] }],
+          generationConfig: { responseMimeType: 'application/json' }
+        })
+      });
+      const json = await res.json();
+      const rawText = json && json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts && json.candidates[0].content.parts[0] && json.candidates[0].content.parts[0].text;
+      if (!rawText) throw new Error('Respons AI kosong');
+      return JSON.parse(rawText);
+    }
+
+    async function generateDailyQuiz(notifyUser = false) {
+      const btn = document.getElementById('genQuizAiBtn');
+      if (btn) { btn.disabled = true; btn.textContent = 'Menyiapkan...'; }
+
+      try {
+        const couple = state.settings.coupleNames || 'pasangan';
+        const recentMem = state.memories.slice(0, 3).map(m => m.title).join(', ');
+        const aiData = await callGeminiJson(
+          `Buatkan 3 soal kuis seru bahasa Indonesia untuk pasangan (${couple}) berdasarkan konteks kenangan: "${recentMem}". ` +
+          `Kembalikan JSON valid dengan format: {"questions":[{"q":"...","options":["...","...","..."],"ans":0}]}.`
+        );
+
+        if (aiData && Array.isArray(aiData.questions) && aiData.questions.length) {
+          state.daily.dateKey = getTodayKey();
+          state.daily.quizQuestions = aiData.questions.slice(0, 3);
+          saveLocalState();
+          restartQuiz();
+          if (notifyUser) showToast('Kuis harian AI berhasil dibuat');
+          return;
+        }
+
+        const nextIdx = (getDaySeedNumber() + (notifyUser ? Math.floor(Math.random() * 10) : 0)) % FALLBACK_QUIZ_POOL.length;
+        state.daily.dateKey = getTodayKey();
+        state.daily.quizQuestions = FALLBACK_QUIZ_POOL[nextIdx];
+        saveLocalState();
+        restartQuiz();
+        if (notifyUser) showToast('Kuis harian diperbarui (mode lokal)');
+      } catch (err) {
+        const fallback = FALLBACK_QUIZ_POOL[getDaySeedNumber() % FALLBACK_QUIZ_POOL.length];
+        state.daily.dateKey = getTodayKey();
+        state.daily.quizQuestions = fallback;
+        saveLocalState();
+        restartQuiz();
+        if (notifyUser) showToast('Pakai kuis harian lokal: ' + err.message);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '✨ Buat Kuis AI Baru'; }
+      }
+    }
+
+    async function generateDailyChallenge(notifyUser = false) {
+      const btn = document.getElementById('genChallengeAiBtn');
+      if (btn) { btn.disabled = true; btn.textContent = 'Menyiapkan...'; }
+
+      try {
+        const couple = state.settings.coupleNames || 'pasangan';
+        const aiData = await callGeminiJson(
+          `Buatkan 1 tantangan kebersamaan harian yang hangat dan menyenangkan dalam bahasa Indonesia untuk pasangan (${couple}). ` +
+          `Kembalikan JSON valid dengan format: {"category":"Quality Time","title":"...","detail":"..."}.`
+        );
+
+        if (aiData && aiData.title && aiData.detail) {
+          state.daily.dateKey = getTodayKey();
+          state.daily.challenge = {
+            category: aiData.category || 'Quality Time',
+            title: aiData.title,
+            detail: aiData.detail
+          };
+          saveLocalState();
+          renderDailyChallengeBanner();
+          if (notifyUser) showToast('Tantangan harian AI berhasil dibuat');
+          return;
+        }
+
+        const nextIdx = (getDaySeedNumber() + (notifyUser ? Math.floor(Math.random() * 10) : 0)) % FALLBACK_CHALLENGE_POOL.length;
+        state.daily.dateKey = getTodayKey();
+        state.daily.challenge = FALLBACK_CHALLENGE_POOL[nextIdx];
+        saveLocalState();
+        renderDailyChallengeBanner();
+        if (notifyUser) showToast('Tantangan harian diperbarui (mode lokal)');
+      } catch (err) {
+        const fallback = FALLBACK_CHALLENGE_POOL[getDaySeedNumber() % FALLBACK_CHALLENGE_POOL.length];
+        state.daily.dateKey = getTodayKey();
+        state.daily.challenge = fallback;
+        saveLocalState();
+        renderDailyChallengeBanner();
+        if (notifyUser) showToast('Pakai tantangan harian lokal: ' + err.message);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '✨ Buat Tantangan AI Baru'; }
+      }
+    }
+
+    function renderDailyChallengeBanner() {
+      const ch = getActiveDailyChallenge();
+      document.getElementById('dailyChallengeTitle').textContent = ch.title;
+      document.getElementById('dailyChallengeDetail').textContent = `[${ch.category}] ${ch.detail}`;
+    }
+
+    async function adoptDailyChallenge() {
+      const ch = getActiveDailyChallenge();
+      const item = {
+        id: 'ch_' + Date.now(),
+        category: ch.category || 'Quality Time',
+        title: ch.title,
+        detail: ch.detail,
+        status: 'Belum Selesai',
+        completedNote: ''
+      };
+      state.challenges.unshift(item);
+      saveLocalState();
+      renderChallenges();
+      showToast('Tantangan harian masuk ke daftar misi');
+      await remotePost('addChallenge', item);
     }
 
     function getFilteredQuestions() {
@@ -791,11 +1010,15 @@
     }
 
     function renderQuiz() {
+      const bank = getActiveQuizBank();
+      document.getElementById('dailyQuizMeta').textContent =
+        (state.settings.geminiApiKey ? 'Mode AI Gemini' : 'Mode Harian Otomatis') + ' • ' + getTodayKey();
+
       const box = document.getElementById('quizContainer');
-      if (quizIndex >= QUIZ_BANK.length) {
+      if (quizIndex >= bank.length) {
         box.innerHTML = `
           <div style="padding:16px; border-radius:16px; background:var(--surface-soft); border:1px solid var(--border);">
-            <div style="font-weight:700; font-size:17px;">Skor Kamu: ${quizScore} / ${QUIZ_BANK.length}</div>
+            <div style="font-weight:700; font-size:17px;">Skor Kamu: ${quizScore} / ${bank.length}</div>
             <p style="margin:6px 0 12px; font-size:13px; color:var(--muted);">Simpan hasil ini ke riwayat kuis atau mainkan lagi.</p>
             <div class="row-actions">
               <button class="btn btn-primary btn-sm" onclick="saveQuizToHistory()">💾 Simpan Skor</button>
@@ -804,10 +1027,10 @@
           </div>
         `;
       } else {
-        const item = QUIZ_BANK[quizIndex];
+        const item = bank[quizIndex];
         box.innerHTML = `
           <div style="padding:16px; border-radius:16px; background:var(--surface-soft); border:1px solid var(--border);">
-            <div style="font-size:12px; font-weight:700; color:var(--accent);">Soal ${quizIndex + 1} dari ${QUIZ_BANK.length}</div>
+            <div style="font-size:12px; font-weight:700; color:var(--accent);">Soal ${quizIndex + 1} dari ${bank.length}</div>
             <div style="font-weight:700; font-size:16px; margin:6px 0 12px;">${item.q}</div>
             <div style="display:flex; flex-direction:column; gap:8px;">
               ${item.options.map((opt, idx) =>
@@ -828,7 +1051,8 @@
     }
 
     function answerQuiz(idx) {
-      if (idx === QUIZ_BANK[quizIndex].ans) quizScore++;
+      const bank = getActiveQuizBank();
+      if (idx === bank[quizIndex].ans) quizScore++;
       quizIndex++;
       renderQuiz();
     }
@@ -840,12 +1064,13 @@
     }
 
     async function saveQuizToHistory() {
+      const bank = getActiveQuizBank();
       const entry = {
         id: 'qz_' + Date.now(),
         player: state.settings.coupleNames || 'Pasangan',
         score: quizScore,
-        total: QUIZ_BANK.length,
-        summary: quizScore === QUIZ_BANK.length ? 'Klop maksimal!' : 'Seru banget obrolannya!'
+        total: bank.length,
+        summary: quizScore === bank.length ? 'Klop maksimal!' : 'Seru banget obrolannya!'
       };
       state.quiz.push(entry);
       saveLocalState();
@@ -933,18 +1158,57 @@
       });
     }
 
-    async function handleAddMemory(e) {
+    function startEditMemory(id) {
+      const mem = state.memories.find(m => String(m.id) === String(id));
+      if (!mem) return;
+
+      document.getElementById('editMemoryId').value = mem.id;
+      document.getElementById('editMemoryPhotoUrl').value = mem.photoUrl || '';
+      document.getElementById('editMemoryPhotoFileId').value = mem.photoFileId || '';
+      document.getElementById('memTitle').value = mem.title || '';
+      document.getElementById('memDate').value = mem.date ? String(mem.date).slice(0, 10) : '';
+      document.getElementById('memMood').value = mem.mood || '🥰 Penuh Cinta';
+      document.getElementById('memTags').value = mem.tags || '';
+      document.getElementById('memStory').value = mem.story || '';
+      document.getElementById('memPhoto').value = '';
+
+      document.getElementById('scrapbookFormTitle').textContent = 'Edit Halaman Scrapbook';
+      document.getElementById('saveMemoryBtn').textContent = '💾 Simpan Perubahan';
+      document.getElementById('cancelEditMemoryBtn').style.display = 'inline-flex';
+      document.getElementById('scrapbookFormCard').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function cancelEditMemory() {
+      document.getElementById('editMemoryId').value = '';
+      document.getElementById('editMemoryPhotoUrl').value = '';
+      document.getElementById('editMemoryPhotoFileId').value = '';
+      document.getElementById('memoryForm').reset();
+      document.getElementById('scrapbookFormTitle').textContent = 'Tambah Halaman Scrapbook';
+      document.getElementById('saveMemoryBtn').textContent = '💖 Simpan ke Scrapbook';
+      document.getElementById('cancelEditMemoryBtn').style.display = 'none';
+    }
+
+    async function handleSaveMemory(e) {
       e.preventDefault();
       const btn = document.getElementById('saveMemoryBtn');
+      const isEditing = Boolean(document.getElementById('editMemoryId').value);
       btn.disabled = true;
-      btn.textContent = 'Menyimpan...';
+      btn.textContent = isEditing ? 'Memperbarui...' : 'Menyimpan...';
 
       try {
-        let photoUrl = '';
+        const editingId = document.getElementById('editMemoryId').value;
+        const oldPhotoUrl = document.getElementById('editMemoryPhotoUrl').value;
+        const oldPhotoFileId = document.getElementById('editMemoryPhotoFileId').value;
+
+        let photoUrl = oldPhotoUrl;
+        let photoFileId = oldPhotoFileId;
+
         const fileInput = document.getElementById('memPhoto');
         if (fileInput.files && fileInput.files[0]) {
           const compressed = await compressImageToDataUrl(fileInput.files[0]);
           photoUrl = compressed;
+          photoFileId = '';
+
           if (state.settings.scriptUrl) {
             const uploadRes = await remotePost('uploadPhoto', {
               base64Data: compressed,
@@ -953,32 +1217,68 @@
             });
             if (uploadRes && uploadRes.photoUrl) {
               photoUrl = uploadRes.photoUrl;
+              photoFileId = uploadRes.photoFileId || '';
             }
           }
         }
 
-        const item = {
-          id: 'mem_' + Date.now(),
+        const payload = {
+          id: editingId || ('mem_' + Date.now()),
           date: document.getElementById('memDate').value,
           title: document.getElementById('memTitle').value.trim(),
           mood: document.getElementById('memMood').value,
           tags: document.getElementById('memTags').value.trim(),
           story: document.getElementById('memStory').value.trim(),
-          photoUrl: photoUrl
+          photoUrl: photoUrl,
+          photoFileId: photoFileId
         };
 
-        state.memories.unshift(item);
-        saveLocalState();
-        renderScrapbook();
-        e.target.reset();
-        showToast('Kenangan tersimpan di scrapbook');
-        await remotePost('addMemory', item);
+        if (isEditing) {
+          const idx = state.memories.findIndex(m => String(m.id) === String(editingId));
+          if (idx > -1) state.memories[idx] = payload;
+          saveLocalState();
+          renderScrapbook();
+          cancelEditMemory();
+          showToast('Kenangan berhasil diperbarui');
+          await remotePost('updateMemory', Object.assign({}, payload, {
+            oldPhotoFileId: oldPhotoFileId
+          }));
+        } else {
+          state.memories.unshift(payload);
+          saveLocalState();
+          renderScrapbook();
+          cancelEditMemory();
+          showToast('Kenangan tersimpan di scrapbook');
+          await remotePost('addMemory', payload);
+        }
       } catch (err) {
         showToast('Gagal menyimpan: ' + err.message);
       } finally {
         btn.disabled = false;
-        btn.textContent = '💖 Simpan ke Scrapbook';
+        if (!document.getElementById('editMemoryId').value) {
+          btn.textContent = '💖 Simpan ke Scrapbook';
+        }
       }
+    }
+
+    async function deleteMemory(id) {
+      const mem = state.memories.find(m => String(m.id) === String(id));
+      if (!mem) return;
+      const yakin = confirm(`Hapus kenangan "${mem.title}" dari scrapbook?`);
+      if (!yakin) return;
+
+      state.memories = state.memories.filter(m => String(m.id) !== String(id));
+      if (document.getElementById('editMemoryId').value === String(id)) {
+        cancelEditMemory();
+      }
+      saveLocalState();
+      renderScrapbook();
+      showToast('Kenangan dihapus');
+
+      await remotePost('deleteMemory', {
+        id: mem.id,
+        photoFileId: mem.photoFileId || ''
+      });
     }
 
     function renderScrapbook() {
@@ -1005,11 +1305,15 @@
             <img class="scrapbook-photo" src="${m.photoUrl || fallbackImg}" alt="${m.title}" onerror="this.src='${fallbackImg}'" />
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <span class="washi">${m.mood || '🥰 Bahagia'}</span>
-              <span style="font-size:12px; color:var(--muted);">${m.date || ''}</span>
+              <span style="font-size:12px; color:var(--muted);">${m.date ? String(m.date).slice(0, 10) : ''}</span>
             </div>
             <h3 style="margin:4px 0 6px; font-size:18px;">${m.title}</h3>
             <p style="margin:0 0 10px; font-size:13.5px; color:var(--muted);">${m.story}</p>
             <div style="display:flex; flex-wrap:wrap; gap:6px;">${tagsHtml}</div>
+            <div class="row-actions">
+              <button class="btn btn-soft btn-sm" onclick="startEditMemory('${m.id}')">✏️ Edit</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteMemory('${m.id}')">🗑️ Hapus</button>
+            </div>
           </article>
         `;
       }).join('');
@@ -1033,13 +1337,33 @@
     function handleSaveSettings(e) {
       e.preventDefault();
       state.settings.scriptUrl = document.getElementById('cfgScriptUrl').value.trim();
+      state.settings.geminiApiKey = document.getElementById('cfgGeminiKey').value.trim();
       state.settings.pin = document.getElementById('cfgPin').value.trim();
       state.settings.coupleNames = document.getElementById('cfgNames').value.trim() || 'Kamu &amp; Pasangan';
       state.settings.anniversaryDate = document.getElementById('cfgAnniv').value || '2025-02-14';
       saveLocalState();
       renderHeroAndProfile();
+      renderQuiz();
       showToast('Pengaturan disimpan');
       if (state.settings.scriptUrl) syncAllData();
+    }
+
+    async function refreshServiceWorkerCache() {
+      if (!('serviceWorker' in navigator)) {
+        showToast('Browser tidak mendukung Service Worker');
+        return;
+      }
+      const regs = await navigator.serviceWorker.getRegistrations();
+      for (const r of regs) {
+        if (r.waiting) r.waiting.postMessage({ type: 'SKIP_WAITING' });
+        await r.update();
+      }
+      if (window.caches) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map(k => caches.delete(k)));
+      }
+      showToast('Cache diperbarui, memuat ulang...');
+      setTimeout(() => location.reload(), 600);
     }
 
     async function remotePost(action, data = {}) {
@@ -1088,7 +1412,7 @@
 
         if (Array.isArray(json.questions) && json.questions.length) state.questions = json.questions;
         if (Array.isArray(json.challenges) && json.challenges.length) state.challenges = json.challenges;
-        if (Array.isArray(json.memories) && json.memories.length) state.memories = json.memories;
+        if (Array.isArray(json.memories)) state.memories = json.memories;
         if (Array.isArray(json.quiz) && json.quiz.length) state.quiz = json.quiz;
 
         saveLocalState();
@@ -1105,9 +1429,16 @@
       renderHeroAndProfile();
       renderQuestions();
       renderQuiz();
+      renderDailyChallengeBanner();
       renderChallenges();
       renderScrapbook();
       renderMiniGames();
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
     }
 
     renderAll();
