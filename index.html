@@ -829,21 +829,64 @@
 
     async function callGeminiJson(promptText) {
       const apiKey = (state.settings.geminiApiKey || '').trim();
-      if (!apiKey) return null;
+      if (!apiKey) {
+        throw new Error('Gemini API Key belum diisi di Pengaturan.');
+      }
 
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
       const res = await fetch(endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': apiKey
+        },
         body: JSON.stringify({
           contents: [{ parts: [{ text: promptText }] }],
           generationConfig: { responseMimeType: 'application/json' }
         })
       });
-      const json = await res.json();
-      const rawText = json && json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts && json.candidates[0].content.parts[0] && json.candidates[0].content.parts[0].text;
-      if (!rawText) throw new Error('Respons AI kosong');
-      return JSON.parse(rawText);
+
+      let json = null;
+      try {
+        json = await res.json();
+      } catch (parseErr) {
+        throw new Error(`HTTP ${res.status}: Gagal membaca JSON dari respons API.`);
+      }
+
+      if (!res.ok) {
+        const apiMsg = (json && json.error && json.error.message) || res.statusText || 'Permintaan ditolak';
+        const apiStatus = (json && json.error && json.error.status) ? ` (${json.error.status})` : '';
+        throw new Error(`HTTP ${res.status}${apiStatus}: ${apiMsg}`);
+      }
+
+      const blockReason = json && json.promptFeedback && json.promptFeedback.blockReason;
+      if (blockReason) {
+        throw new Error(`Permintaan diblokir oleh Gemini (${blockReason}).`);
+      }
+
+      const candidate = json && Array.isArray(json.candidates) && json.candidates[0];
+      if (!candidate) {
+        throw new Error('Respons tidak memiliki candidates dari Gemini.');
+      }
+
+      const parts = candidate.content && Array.isArray(candidate.content.parts) ? candidate.content.parts : [];
+      const rawText = parts.map(p => p.text || '').join('').trim();
+
+      if (!rawText) {
+        const reason = candidate.finishReason || 'TANPA_ALASAN';
+        throw new Error(`Teks balasan kosong (finishReason: ${reason}).`);
+      }
+
+      try {
+        return JSON.parse(rawText);
+      } catch (jsonErr) {
+        const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+        try {
+          return JSON.parse(cleaned);
+        } catch (e2) {
+          throw new Error(`Format JSON tidak valid dari AI: ${rawText.slice(0, 140)}`);
+        }
+      }
     }
 
     async function generateDailyQuiz(notifyUser = false) {
@@ -879,7 +922,7 @@
         state.daily.quizQuestions = fallback;
         saveLocalState();
         restartQuiz();
-        if (notifyUser) showToast('Pakai kuis harian lokal: ' + err.message);
+        if (notifyUser) showToast('Gagal memuat kuis AI (' + (err && err.message ? err.message : 'Error') + ') • Mode lokal');
       } finally {
         if (btn) { btn.disabled = false; btn.textContent = '✨ Buat Kuis AI Baru'; }
       }
@@ -921,7 +964,7 @@
         state.daily.challenge = fallback;
         saveLocalState();
         renderDailyChallengeBanner();
-        if (notifyUser) showToast('Pakai tantangan harian lokal: ' + err.message);
+        if (notifyUser) showToast('Gagal memuat tantangan AI (' + (err && err.message ? err.message : 'Error') + ') • Mode lokal');
       } finally {
         if (btn) { btn.disabled = false; btn.textContent = '✨ Buat Tantangan AI Baru'; }
       }
