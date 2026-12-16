@@ -1,4 +1,4 @@
-const CACHE_NAME = 'couple-playbook-v4';
+const CACHE_NAME = 'couple-playbook-v5';
 const STATIC_ASSETS = [
   './manifest.json',
   './index.html'
