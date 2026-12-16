@@ -610,7 +610,13 @@
           </div>
         </div>
       </div>
-    </section>
+    <div id="gmx" style="display:grid;gap:16px;margin-top:16px">
+<style>#board{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:10px 0}#board div{aspect-ratio:1;border:1px solid var(--border);border-radius:8px;background:var(--surface-soft);font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center}#gmx .box{padding:14px;border-radius:14px;background:var(--surface-soft);border:1px solid var(--border);margin:8px 0}</style>
+<div class="card"><h2>🎲 Ular Tangga Cinta</h2><div id="board"></div><div class="box" id="utMsg" aria-live="polite"></div><div class="row-actions"><button class="btn btn-primary" id="utRoll">Lempar dadu</button><button class="btn btn-soft" id="utReset">Ulang</button></div></div>
+<div class="card"><h2>💞 Tebak Isi Hati</h2><div class="box" id="thQ"></div><div id="thOpt" class="row-actions"></div></div>
+<div class="card"><h2>🃏 Truth or Dare</h2><div class="box" id="tdCard">Pilih level, lalu kartunya terbuka.</div><div class="row-actions" id="tdBtns"></div></div>
+</div>
+</section>
 
     <!-- TAB 5: PENGATURAN -->
     <section id="panel-settings" class="panel">
@@ -652,7 +658,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const DEFAULT_SCRIPT_URL = '';
+    const DEFAULT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxZJPhaYse2ynsgt-e6OFsmIXdyPFdJ04e3ss5aR_6t-VFVXvAkZZvRCGfJPjwFxiKN/exec';
     const DEFAULT_GEMINI_API_KEY = '';
     const STORAGE_KEY = 'couple_playbook_v3_state';
 
@@ -1366,7 +1372,36 @@
       setTimeout(() => location.reload(), 600);
     }
 
+    let flushing = null;
     async function remotePost(action, data = {}) {
+      if (!state.settings.scriptUrl) return null;
+      if (action === 'uploadPhoto' || action === 'initWorkspace') return sendRemote(action, data);
+      state.pending = state.pending || [];
+      state.pending.push({ action, data });
+      saveLocalState();
+      return flushPending();
+    }
+    function flushPending() {
+      if (!flushing) flushing = (async () => {
+        let last = null;
+        while (state.pending && state.pending.length) {
+          const { action, data } = state.pending[0];
+          if (String(data.photoUrl || '').startsWith('data:')) {
+            const up = await sendRemote('uploadPhoto', { base64Data: data.photoUrl, mimeType: 'image/jpeg' });
+            if (!up || !up.photoUrl) break;
+            data.photoUrl = up.photoUrl; data.photoFileId = up.photoFileId;
+          }
+          last = await sendRemote(action, data);
+          if (!last) break;
+          state.pending.shift();
+          saveLocalState();
+        }
+        return last;
+      })().finally(() => { flushing = null; });
+      return flushing;
+    }
+
+    async function sendRemote(action, data) {
       const url = state.settings.scriptUrl;
       if (!url) return null;
       try {
@@ -1406,7 +1441,12 @@
       }
       setSyncBadge('', 'Menyinkronkan...');
       try {
-        const res = await fetch(`${url}?t=${Date.now()}`);
+        await flushPending();
+        if (state.pending && state.pending.length) {
+          setSyncBadge('err', 'Ada data belum terkirim • Cek sinyal/PIN');
+          return;
+        }
+        const res = await fetch(`${url}?t=${Date.now()}&pin=${encodeURIComponent(state.settings.pin || '')}`);
         const json = await res.json();
         if (!json.ok) throw new Error(json.error || 'Gagal memuat');
 
@@ -1446,5 +1486,36 @@
       syncAllData();
     }
   </script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id), pick=a=>a[Math.random()*a.length|0], P=['🌹 Pemain 1','🌻 Pemain 2'];
+const TD={
+Receh:['Truth: kebiasaanku yang paling lucu menurutmu?','Truth: nama panggilan apa yang diam-diam ingin kamu pakai untukku?','Dare: tirukan caraku saat ngambek.','Dare: nyanyikan satu lagu dengan suara bayi.','Truth: hal paling receh yang bikin kamu ketawa karena aku?','Dare: buat pantun tentang aku sekarang.','Dare: pasang wajah paling aneh selama 10 detik.','Truth: makananku yang pernah kamu habiskan diam-diam?'],
+Romantis:['Truth: kapan terakhir kamu kangen banget?','Truth: momen kita yang ingin kamu ulang?','Dare: puji aku tiga hal tanpa jeda.','Dare: pijat bahuku 2 menit.','Truth: apa yang pertama kali membuatmu tertarik?','Dare: kirim satu pesan manis sekarang.','Dare: peluk selama 20 detik.','Truth: lagu apa yang mengingatkanmu padaku?'],
+Mendalam:['Truth: apa yang belakangan membebani pikiranmu?','Truth: kapan kamu merasa paling didukung olehku?','Truth: hal apa yang ingin kamu aku pahami lebih baik?','Dare: ceritakan satu harapanmu untuk tahun depan.','Truth: ketakutan apa yang jarang kamu ceritakan?','Dare: ucapkan terima kasih untuk satu hal yang jarang dibahas.','Truth: seperti apa rumah impianmu bersama?','Dare: tatap mataku 30 detik tanpa bicara.']};
+Object.keys(TD).forEach(k=>{const b=document.createElement('button');b.className='btn btn-soft';b.textContent=k;b.onclick=()=>$('tdCard').textContent=pick(TD[k]);$('tdBtns').appendChild(b);});
+
+const LAD={3:12,9:19,16:27},SNK={14:5,22:11,28:18};
+let pos,turn,over;
+function draw(){const B=$('board');B.innerHTML='';for(let r=4;r>=0;r--)for(let c=0;c<6;c++){const n=r*6+(r%2?5-c:c)+1,d=document.createElement('div');d.innerHTML=`<span>${n}${LAD[n]?' 🪜'+LAD[n]:''}${SNK[n]?' 🐍'+SNK[n]:''}</span><b>${pos[0]===n?'🌹':''}${pos[1]===n?'🌻':''}</b>`;B.appendChild(d);}}
+function reset(){pos=[1,1];turn=0;over=false;$('utMsg').textContent='Giliran '+P[0];draw();}
+$('utRoll').onclick=()=>{if(over)return;const n=1+(Math.random()*6|0);let p=Math.min(30,pos[turn]+n),t=`${P[turn]} dapat ${n}. `;
+if(LAD[p]){p=LAD[p];t+='Naik tangga! ';}else if(SNK[p]){p=SNK[p];t+='Kena ular! ';}
+pos[turn]=p;draw();
+if(p===30){over=true;$('utMsg').textContent=t+'Menang! Hadiahnya satu permintaan yang disepakati berdua.';return;}
+t+=pick(TD[pick(Object.keys(TD))]);turn=1-turn;$('utMsg').textContent=t+' — Berikutnya: '+P[turn];};
+$('utReset').onclick=reset;reset();
+
+const Q=[['Saat capek, aku paling ingin…',['Makan enak','Tidur','Dipeluk']],['Kencan idealku…',['Di rumah saja','Kulineran','Ke alam']],['Kalau aku ngambek, sebaiknya kamu…',['Kasih waktu','Ajak ngobrol','Bawa makanan']],['Hadiah yang paling kusuka…',['Barang berguna','Kejutan kecil','Waktu berdua']],['Liburan impianku…',['Pantai','Gunung','Kota besar']],['Yang paling bikin aku luluh…',['Pujian','Bantuan','Sentuhan']],['Akhir pekanku yang sempurna…',['Rebahan','Jalan-jalan','Ngerjain hobi']],['Kalau dapat uang kaget, aku akan…',['Tabung','Jajan','Traktir kamu']],['Waktu ngobrol favoritku…',['Pagi','Sore','Larut malam']],['Saat sedih, aku biasanya…',['Diam','Cerita','Cari hiburan']]];
+let guesser=1,ans=null,q=pick(Q),score=[0,0],note='';
+function th(){const who=ans===null?1-guesser:guesser;
+$('thQ').textContent=`${note}${P[who]}: ${ans===null?'jawab diam-diam':'tebak jawaban pasanganmu'}. "${q[0]}" (Skor 🌹 ${score[0]} | 🌻 ${score[1]})`;
+$('thOpt').innerHTML='';q[1].forEach((o,i)=>{const b=document.createElement('button');b.className='btn btn-soft';b.textContent=o;b.onclick=()=>{
+if(ans===null){ans=i;note='Oper HP. ';}else{const ok=i===ans;if(ok)score[guesser]++;note=(ok?'Tepat! ':'Meleset, jawabannya "'+q[1][ans]+'". ');ans=null;guesser=1-guesser;let nq;do{nq=pick(Q)}while(nq===q);q=nq;}th();};$('thOpt').appendChild(b);});}
+th();
+MOST_LIKELY_LIST.push('Siapa yang paling gampang ketiduran saat nonton?','Siapa yang paling boros jajan?','Siapa yang paling sering lupa tanggal?','Siapa yang paling duluan minta maaf?','Siapa yang paling lama siap-siap?','Siapa yang paling berisik saat tidur?');
+SCENARIO_LIST.push('Terjebak macet 2 jam, apa yang kalian mainkan?','Dapat libur mendadak besok, mau ke mana?','Harus masak hanya dengan tiga bahan, masak apa?','Kalian jadi pemilik toko sehari, jual apa?','Ponsel mati seharian, bagaimana mengisinya?');
+})();
+</script>
 </body>
 </html>
