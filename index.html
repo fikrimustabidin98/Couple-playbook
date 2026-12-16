@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Couple Playbook — Ruang Bahagia Kita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fffaf5;
+      --bg-warm: #fff1e6;
+      --surface: #ffffff;
+      --surface-soft: #fdf6f0;
+      --ink: #2c1e19;
+      --muted: #6f5a52;
+      --accent: #e05a47;
+      --accent-dark: #c44432;
+      --rose: #f28482;
+      --gold: #e9a825;
+      --sage: #3d8b6e;
+      --border: #f1dfd2;
+      --shadow: 0 12px 30px rgba(92, 46, 31, 0.07);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(242, 132, 130, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(233, 168, 37, 0.15), transparent 38%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Fraunces', Georgia, serif;
+      letter-spacing: -0.01em;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 18px 64px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ff7b6b, #f6b042);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 20px;
+      box-shadow: 0 6px 16px rgba(224, 90, 71, 0.28);
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .dot.ok { background: var(--sage); }
+    .dot.err { background: var(--accent); }
+
+    .hero {
+      margin-top: 20px;
+      background: linear-gradient(135deg, #fff3ea 0%, #ffe6e2 55%, #fff7e0 100%);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      color: var(--accent-dark);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid #ffd7cf;
+    }
+
+    .hero h1 {
+      margin: 12px 0 8px;
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.18;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .couple-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(92, 46, 31, 0.05);
+    }
+
+    .couple-avatars {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .days-counter {
+      font-family: 'Fraunces', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 22px 0 18px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover { border-color: var(--rose); background: var(--surface-soft); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 6px 16px rgba(224, 90, 71, 0.25);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .scrapbook-card {
+      background: #fffdf9;
+      border: 1px solid #eed9c6;
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: 0 10px 24px rgba(107, 62, 41, 0.08);
+      transform: rotate(-0.4deg);
+      transition: transform 0.2s ease;
+    }
+
+    .scrapbook-card:nth-child(even) { transform: rotate(0.5deg); }
+    .scrapbook-card:hover { transform: rotate(0deg) translateY(-2px); }
+
+    .scrapbook-photo {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 14px;
+      background: var(--bg-warm);
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .washi {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #ffe8e3;
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 10px;
+      margin-bottom: 5px;
+      color: var(--ink);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #e5cfc0;
+      background: #fffdfb;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    textarea { min-height: 88px; resize: vertical; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: none;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(224, 90, 71, 0.22);
+    }
+
+    .btn-primary:hover { background: var(--accent-dark); }
+
+    .btn-soft {
+      background: var(--surface-soft);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .btn-soft:hover { background: var(--bg-warm); }
+
+    .btn-sm { padding: 7px 12px; font-size: 12px; }
+
+    .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--bg-warm);
+      color: var(--muted);
+    }
+
+    .status-done {
+      background: #e3f5ee;
+      color: var(--sage);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--ink);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 780px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">💕</div>
+        <div>
+          <div class="brand-font" style="font-weight:700; font-size:18px;">Couple Playbook</div>
+          <div style="font-size:12px; color:var(--muted);">Obrolan, Kuis, Tantangan, Scrapbook &amp; Mini Games</div>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <div class="sync-pill" id="syncStatus">
+          <span class="dot" id="syncDot"></span>
+          <span id="syncText">Mode Lokal (Belum terhubung)</span>
+        </div>
+        <button class="btn btn-soft btn-sm" onclick="syncAllData()">🔄 Sinkronkan</button>
+        <button class="btn btn-soft btn-sm" onclick="switchTab('settings')">⚙️ Pengaturan</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="hero-tag">✨ Ruang Tumbuh &amp; Tertawa Bersama</span>
+        <h1 id="heroCoupleTitle">Kisah Hangat Kita Berdua</h1>
+        <p id="heroSubtitle">Mulai dari obrolan mendalam sampai tawa receh, tantangan seru, kuis tebak-tebakan, hingga album kenangan foto yang tersimpan rapi di Google Drive &amp; Sheets.</p>
+        <div class="row-actions" style="margin-top:16px;">
+          <button class="btn btn-primary" onclick="switchTab('questions')">💬 Mulai Obrolan Hari Ini</button>
+          <button class="btn btn-soft" onclick="switchTab('scrapbook')">📸 Tambah Kenangan Foto</button>
+        </div>
+      </div>
+
+      <div class="couple-card">
+        <div class="couple-avatars">
+          <span>🥰</span>
+          <span>❤️</span>
+          <span>🤗</span>
+        </div>
+        <div style="font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em;">Bersama Sejak</div>
+        <div class="days-counter" id="daysTogether">0 Hari</div>
+        <div style="font-size:13px; color:var(--muted); margin-top:4px;" id="coupleNamesLabel">Kamu &amp; Pasangan</div>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="Navigasi Utama">
+      <button class="tab-btn active" data-tab="questions" onclick="switchTab('questions')">💬 Obrolan &amp; Kuis</button>
+      <button class="tab-btn" data-tab="challenges" onclick="switchTab('challenges')">🎯 Tantangan</button>
+      <button class="tab-btn" data-tab="scrapbook" onclick="switchTab('scrapbook')">📸 Scrapbook</button>
+      <button class="tab-btn" data-tab="games" onclick="switchTab('games')">🎲 Mini Games</button>
+      <button class="tab-btn" data-tab="settings" onclick="switchTab('settings')">⚙️ Koneksi &amp; Profil</button>
+    </nav>
+
+    <!-- TAB 1: OBROLAN & KUIS -->
+    <section id="panel-questions" class="panel active">
+      <div class="grid-2">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <h2 style="margin:0; font-size:20px;">Kartu Obrolan Seru</h2>
+            <select id="questionFilter" style="width:auto;" onchange="renderQuestions()">
+              <option value="Semua">Semua Suasana</option>
+              <option value="Mendalam">Mendalam</option>
+              <option value="Receh &amp; Lucu">Receh &amp; Lucu</option>
+              <option value="Masa Depan">Masa Depan</option>
+            </select>
+          </div>
+
+          <div id="activeQuestionBox" style="margin-top:16px; padding:18px; border-radius:18px; background:var(--surface-soft); border:1px solid var(--border);">
+            <span class="pill" id="qCategoryBadge">Mendalam</span>
+            <h3 id="qPromptText" style="margin:10px 0 6px; font-size:20px;">Memuat pertanyaan...</h3>
+            <p id="qNoteText" style="margin:0; font-size:13px; color:var(--muted);"></p>
+            <div class="row-actions">
+              <button class="btn btn-primary btn-sm" onclick="drawRandomQuestion()">🎲 Acak Pertanyaan</button>
+              <button class="btn btn-soft btn-sm" onclick="toggleDiscussCurrent()">✅ Tandai Dibahas</button>
+            </div>
+          </div>
+
+          <form id="addQuestionForm" style="margin-top:16px;" onsubmit="handleAddQuestion(event)">
+            <h3 style="margin:0 0 6px; font-size:16px;">Tambah Pertanyaan Sendiri</h3>
+            <label for="newQCategory">Suasana Obrolan</label>
+            <select id="newQCategory">
+              <option value="Mendalam">Mendalam</option>
+              <option value="Receh &amp; Lucu">Receh &amp; Lucu</option>
+              <option value="Masa Depan">Masa Depan</option>
+            </select>
+            <label for="newQPrompt">Pertanyaan</label>
+            <input id="newQPrompt" type="text" required placeholder="Contoh: Hal kecil apa dariku yang bikin kamu senyum minggu ini?" />
+            <label for="newQNote">Catatan / Tips Menjawab</label>
+            <input id="newQNote" type="text" placeholder="Contoh: Jawab jujur tanpa bercanda dulu ya" />
+            <div class="row-actions">
+              <button type="submit" class="btn btn-primary btn-sm">+ Simpan Pertanyaan</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 style="margin:0 0 8px; font-size:20px;">Kuis "Seberapa Kenal Kamu?"</h2>
+          <p style="margin:0 0 14px; font-size:14px; color:var(--muted);">Jawab bareng lalu simpan skor kalian ke Google Sheets.</p>
+
+          <div id="quizContainer"></div>
+
+          <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border);">
+            <h3 style="margin:0 0 8px; font-size:15px;">Riwayat Skor Kuis</h3>
+            <div id="quizHistoryList" style="display:flex; flex-direction:column; gap:8px; font-size:13px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: TANTANGAN -->
+    <section id="panel-challenges" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2 style="margin:0 0 8px; font-size:20px;">Buat Tantangan Baru</h2>
+          <form onsubmit="handleAddChallenge(event)">
+            <label for="chCategory">Kategori</label>
+            <select id="chCategory">
+              <option value="Di Rumah">Di Rumah</option>
+              <option value="Kencan &amp; Jalan">Kencan &amp; Jalan</option>
+              <option value="Mini Dare">Mini Dare</option>
+              <option value="Quality Time">Quality Time</option>
+            </select>
+            <label for="chTitle">Judul Tantangan</label>
+            <input id="chTitle" type="text" required placeholder="Contoh: Masak menu baru tanpa resep instan" />
+            <label for="chDetail">Detail Aturan Main</label>
+            <textarea id="chDetail" placeholder="Tulis durasi, hadiah kecil, atau kesepakatan seru kalian..."></textarea>
+            <div class="row-actions">
+              <button type="submit" class="btn btn-primary">🎯 Tambah Tantangan</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 style="margin:0 0 12px; font-size:20px;">Daftar Misi &amp; Tantangan</h2>
+          <div id="challengeList" style="display:flex; flex-direction:column; gap:12px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SCRAPBOOK -->
+    <section id="panel-scrapbook" class="panel">
+      <div class="card" style="margin-bottom:20px;">
+        <h2 style="margin:0 0 6px; font-size:20px;">Tambah Halaman Scrapbook</h2>
+        <p style="margin:0 0 12px; font-size:13px; color:var(--muted);">Foto otomatis dikompres di browser lalu diunggah ke folder Google Drive kalian.</p>
+        <form onsubmit="handleAddMemory(event)">
+          <div class="grid-2">
+            <div>
+              <label for="memTitle">Judul Kenangan</label>
+              <input id="memTitle" type="text" required placeholder="Contoh: Senja di Bukit &amp; Kopi Hangat" />
+            </div>
+            <div>
+              <label for="memDate">Tanggal Momen</label>
+              <input id="memDate" type="date" required />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label for="memMood">Mood / Stiker</label>
+              <select id="memMood">
+                <option value="🥰 Penuh Cinta">🥰 Penuh Cinta</option>
+                <option value="😂 Ngakak Bareng">😂 Ngakak Bareng</option>
+                <option value="🌅 Hangat &amp; Tenang">🌅 Hangat &amp; Tenang</option>
+                <option value="🎉 Perayaan Spesial">🎉 Perayaan Spesial</option>
+              </select>
+            </div>
+            <div>
+              <label for="memTags">Tag (pisahkan dengan koma)</label>
+              <input id="memTags" type="text" placeholder="jalan-jalan, kuliner, ulang-tahun" />
+            </div>
+          </div>
+
+          <label for="memPhoto">Pilih Foto</label>
+          <input id="memPhoto" type="file" accept="image/*" />
+
+          <label for="memStory">Cerita Kenangan</label>
+          <textarea id="memStory" required placeholder="Tuliskan detail momen, perasaan kalian, atau kalimat lucu yang terucap hari itu..."></textarea>
+
+          <div class="row-actions">
+            <button type="submit" class="btn btn-primary" id="saveMemoryBtn">💖 Simpan ke Scrapbook</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="scrapbookGrid" class="grid-3"></div>
+    </section>
+
+    <!-- TAB 4: MINI GAMES -->
+    <section id="panel-games" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <span class="pill">Game 1 • Receh &amp; Jujur</span>
+          <h2 style="margin:8px 0 6px; font-size:20px;">Siapa Yang Paling...?</h2>
+          <p style="margin:0 0 14px; font-size:14px; color:var(--muted);">Hitung sampai 3 lalu tunjuk siapa yang paling cocok dengan pernyataan berikut:</p>
+          <div id="mostLikelyBox" style="padding:18px; border-radius:18px; background:var(--surface-soft); border:1px solid var(--border); font-family:'Fraunces',serif; font-size:19px;"></div>
+          <div class="row-actions">
+            <button class="btn btn-primary btn-sm" onclick="nextMostLikely()">🎲 Ronde Berikutnya</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="pill">Game 2 • Imajinasi</span>
+          <h2 style="margin:8px 0 6px; font-size:20px;">Skenario Kilat</h2>
+          <p style="margin:0 0 14px; font-size:14px; color:var(--muted);">Jawab bergantian dalam 30 detik apa yang akan kalian lakukan:</p>
+          <div id="scenarioBox" style="padding:18px; border-radius:18px; background:var(--surface-soft); border:1px solid var(--border); font-family:'Fraunces',serif; font-size:19px;"></div>
+          <div class="row-actions">
+            <button class="btn btn-primary btn-sm" onclick="nextScenario()">✨ Skenario Baru</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: PENGATURAN -->
+    <section id="panel-settings" class="panel">
+      <div class="card">
+        <h2 style="margin:0 0 6px; font-size:20px;">Koneksi Google Apps Script &amp; Profil Pasangan</h2>
+        <p style="margin:0 0 14px; font-size:13px; color:var(--muted);">Tempelkan URL Web App hasil deploy dari Google Apps Script agar data tersimpan otomatis di Google Sheets dan foto tersimpan di Google Drive.</p>
+
+        <form onsubmit="handleSaveSettings(event)">
+          <label for="cfgScriptUrl">URL Web App Google Apps Script</label>
+          <input id="cfgScriptUrl" type="url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" />
+
+          <label for="cfgPin">PIN Pasangan (Opsional, samakan dengan SHARED_PIN di Code.gs)</label>
+          <input id="cfgPin" type="password" placeholder="Kosongkan jika tidak memakai PIN" />
+
+          <div class="grid-2">
+            <div>
+              <label for="cfgNames">Nama Pasangan</label>
+              <input id="cfgNames" type="text" placeholder="Contoh: Raka &amp; Nisa" />
+            </div>
+            <div>
+              <label for="cfgAnniv">Tanggal Mulai Jadian / Menikah</label>
+              <input id="cfgAnniv" type="date" />
+            </div>
+          </div>
+
+          <div class="row-actions">
+            <button type="submit" class="btn btn-primary">💾 Simpan Pengaturan</button>
+            <button type="button" class="btn btn-soft" onclick="initWorkspaceRemote()">🗂️ Cek &amp; Buat Tab/Folder Otomatis</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const DEFAULT_SCRIPT_URL = '';
+    const STORAGE_KEY = 'couple_playbook_v2_state';
+
+    const SEED_DATA = {
+      settings: {
+        scriptUrl: DEFAULT_SCRIPT_URL,
+        pin: '',
+        coupleNames: 'Kamu &amp; Pasangan',
+        anniversaryDate: '2025-02-14'
+      },
+      questions: [
+        { id: 'q1', category: 'Mendalam', prompt: 'Kapan pertama kali kamu merasa benar-benar nyaman menjadi diri sendiri di dekatku?', note: 'Ceritakan momen spesifiknya ya.', isFavorite: 'true', discussed: 'false' },
+        { id: 'q2', category: 'Receh &amp; Lucu', prompt: 'Kalau kita jadi karakter sitkom komedi, siapa yang paling sering lupa taruh kunci atau HP?', note: 'Dilarang ngeles pakai alasan!', isFavorite: 'false', discussed: 'false' },
+        { id: 'q3', category: 'Masa Depan', prompt: 'Satu tradisi kecil akhir pekan apa yang ingin kita rutinkan tahun ini?', note: 'Misalnya sarapan khusus atau jalan sore tanpa gadget.', isFavorite: 'true', discussed: 'false' }
+      ],
+      challenges: [
+        { id: 'c1', category: 'Quality Time', title: '30 Menit Obrolan Tanpa HP', detail: 'Letakkan ponsel di ruangan lain dan ngobrol santai sambil minum teh atau kopi.', status: 'Belum Selesai', completedNote: '' },
+        { id: 'c2', category: 'Mini Dare', title: 'Tebak Lagu &amp; Nyanyi Reff-nya', detail: 'Putar intro lagu favorit pasangan selama 3 detik lalu tebak judul dan penyanyi.', status: 'Belum Selesai', completedNote: '' }
+      ],
+      memories: [
+        {
+          id: 'm1',
+          date: '2026-02-14',
+          title: 'Hari Penuh Senyum &amp; Cerita',
+          story: 'Catatan pembuka buku kenangan kita. Mulai hari ini setiap momen kecil dan besar bisa kita simpan di sini.',
+          mood: '🥰 Penuh Cinta',
+          tags: 'awal-cerita, bahagia',
+          photoUrl: ''
+        }
+      ],
+      quiz: [
+        { id: 'qz1', player: 'Pasangan', score: 3, total: 3, summary: 'Sempurna! Hafal banget detail kecilnya.', createdAt: '2026-02-14' }
+      ]
+    };
+
+    const QUIZ_BANK = [
+      { q: 'Apa makanan comfort food favorit pasanganmu saat capek?', options: ['Mie / kuah hangat', 'Nasi goreng / ayam geprek', 'Camilan manis &amp; kopi'], ans: 0 },
+      { q: 'Waktu terbaik untuk ngobrol panjang bagi pasanganmu?', options: ['Pagi hari sambil sarapan', 'Malam hari sebelum tidur', 'Saat perjalanan jauh'], ans: 1 },
+      { q: 'Bahasa cinta yang paling cepat bikin mood-nya naik?', options: ['Waktu berkualitas berdua', 'Pujian &amp; apresiasi tulus', 'Bantuan kecil &amp; kejutan'], ans: 0 }
+    ];
+
+    const MOST_LIKELY_LIST = [
+      'Siapa yang paling lama membalas chat padahal sedang pegang HP?',
+      'Siapa yang paling gampang baper lihat video kucing atau bayi lucu?',
+      'Siapa yang paling jago bikin suasana cair saat salah satu sedang cemberut?',
+      'Siapa yang paling sering bilang "terserah" tapi sudah punya bayangan mau makan apa?'
+    ];
+
+    const SCENARIO_LIST = [
+      'Tiba-tiba listrik padam 3 jam saat hujan deras—apa rencana seru kalian?',
+      'Menang tiket liburan dadakan 3 hari ke kota impian mulai besok pagi—koper siapa yang paling berantakan?',
+      'Membuka kafe kecil bernama sesuai nama panggilan kalian—menu andalannya apa?'
+    ];
+
+    let state = loadLocalState();
+    let currentQuestionIndex = 0;
+    let quizIndex = 0;
+    let quizScore = 0;
+    let mostLikelyIdx = 0;
+    let scenarioIdx = 0;
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(SEED_DATA));
+        const parsed = JSON.parse(raw);
+        return Object.assign({}, JSON.parse(JSON.stringify(SEED_DATA)), parsed, {
+          settings: Object.assign({}, SEED_DATA.settings, parsed.settings || {})
+        });
+      } catch (e) {
+        return JSON.parse(JSON.stringify(SEED_DATA));
+      }
+    }
+
+    function saveLocalState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    function setSyncBadge(mode, text) {
+      const dot = document.getElementById('syncDot');
+      const label = document.getElementById('syncText');
+      dot.className = 'dot ' + (mode === 'ok' ? 'ok' : mode === 'err' ? 'err' : '');
+      label.textContent = text;
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll('.panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === 'panel-' + tabName);
+      });
+    }
+
+    function renderHeroAndProfile() {
+      const names = state.settings.coupleNames || 'Kamu &amp; Pasangan';
+      document.getElementById('coupleNamesLabel').textContent = names;
+      document.getElementById('heroCoupleTitle').textContent = 'Kisah Hangat ' + names;
+
+      const start = new Date(state.settings.anniversaryDate || '2025-02-14');
+      const now = new Date();
+      const diffDays = Math.max(0, Math.floor((now - start) / (1000 * 60 * 60 * 24)));
+      document.getElementById('daysTogether').textContent = diffDays.toLocaleString('id-ID') + ' Hari';
+
+      document.getElementById('cfgScriptUrl').value = state.settings.scriptUrl || '';
+      document.getElementById('cfgPin').value = state.settings.pin || '';
+      document.getElementById('cfgNames').value = state.settings.coupleNames || '';
+      document.getElementById('cfgAnniv').value = state.settings.anniversaryDate || '2025-02-14';
+    }
+
+    function getFilteredQuestions() {
+      const filter = document.getElementById('questionFilter').value;
+      if (filter === 'Semua') return state.questions;
+      return state.questions.filter(q => q.category === filter);
+    }
+
+    function renderQuestions() {
+      const list = getFilteredQuestions();
+      if (!list.length) {
+        document.getElementById('qCategoryBadge').textContent = 'Kosong';
+        document.getElementById('qPromptText').textContent = 'Belum ada pertanyaan pada kategori ini.';
+        document.getElementById('qNoteText').textContent = 'Tambahkan pertanyaan baru di bawah ya!';
+        return;
+      }
+      if (currentQuestionIndex >= list.length) currentQuestionIndex = 0;
+      const item = list[currentQuestionIndex];
+      const isDiscussed = String(item.discussed) === 'true';
+
+      document.getElementById('qCategoryBadge').textContent =
+        item.category + (isDiscussed ? ' • Sudah Dibahas' : '');
+      document.getElementById('qPromptText').textContent = item.prompt;
+      document.getElementById('qNoteText').textContent = item.note || 'Jawab dengan santai dan penuh perhatian.';
+    }
+
+    function drawRandomQuestion() {
+      const list = getFilteredQuestions();
+      if (!list.length) return;
+      currentQuestionIndex = Math.floor(Math.random() * list.length);
+      renderQuestions();
+    }
+
+    async function toggleDiscussCurrent() {
+      const list = getFilteredQuestions();
+      if (!list.length) return;
+      const item = list[currentQuestionIndex];
+      item.discussed = String(String(item.discussed) !== 'true');
+      saveLocalState();
+      renderQuestions();
+      showToast('Status pertanyaan diperbarui');
+
+      await remotePost('updateQuestionState', {
+        id: item.id,
+        isFavorite: String(item.isFavorite) === 'true',
+        discussed: String(item.discussed) === 'true'
+      });
+    }
+
+    async function handleAddQuestion(e) {
+      e.preventDefault();
+      const newQ = {
+        id: 'q_' + Date.now(),
+        category: document.getElementById('newQCategory').value,
+        prompt: document.getElementById('newQPrompt').value.trim(),
+        note: document.getElementById('newQNote').value.trim(),
+        isFavorite: 'false',
+        discussed: 'false'
+      };
+      state.questions.unshift(newQ);
+      currentQuestionIndex = 0;
+      saveLocalState();
+      renderQuestions();
+      e.target.reset();
+      showToast('Pertanyaan baru ditambahkan');
+
+      await remotePost('addQuestion', newQ);
+    }
+
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      if (quizIndex >= QUIZ_BANK.length) {
+        box.innerHTML = `
+          <div style="padding:16px; border-radius:16px; background:var(--surface-soft); border:1px solid var(--border);">
+            <div style="font-weight:700; font-size:17px;">Skor Kamu: ${quizScore} / ${QUIZ_BANK.length}</div>
+            <p style="margin:6px 0 12px; font-size:13px; color:var(--muted);">Simpan hasil ini ke riwayat kuis atau mainkan lagi.</p>
+            <div class="row-actions">
+              <button class="btn btn-primary btn-sm" onclick="saveQuizToHistory()">💾 Simpan Skor</button>
+              <button class="btn btn-soft btn-sm" onclick="restartQuiz()">🔁 Main Lagi</button>
+            </div>
+          </div>
+        `;
+      } else {
+        const item = QUIZ_BANK[quizIndex];
+        box.innerHTML = `
+          <div style="padding:16px; border-radius:16px; background:var(--surface-soft); border:1px solid var(--border);">
+            <div style="font-size:12px; font-weight:700; color:var(--accent);">Soal ${quizIndex + 1} dari ${QUIZ_BANK.length}</div>
+            <div style="font-weight:700; font-size:16px; margin:6px 0 12px;">${item.q}</div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              ${item.options.map((opt, idx) =>
+                `<button class="btn btn-soft" style="justify-content:flex-start; text-align:left;" onclick="answerQuiz(${idx})">${opt}</button>`
+              ).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      const histEl = document.getElementById('quizHistoryList');
+      histEl.innerHTML = state.quiz.slice().reverse().slice(0, 6).map(r => `
+        <div style="padding:10px 12px; border-radius:12px; background:var(--surface-soft); display:flex; justify-content:space-between; align-items:center;">
+          <span><strong>${r.player || 'Pasangan'}</strong> • ${r.summary || ''}</span>
+          <span class="pill">${r.score}/${r.total}</span>
+        </div>
+      `).join('');
+    }
+
+    function answerQuiz(idx) {
+      if (idx === QUIZ_BANK[quizIndex].ans) quizScore++;
+      quizIndex++;
+      renderQuiz();
+    }
+
+    function restartQuiz() {
+      quizIndex = 0;
+      quizScore = 0;
+      renderQuiz();
+    }
+
+    async function saveQuizToHistory() {
+      const entry = {
+        id: 'qz_' + Date.now(),
+        player: state.settings.coupleNames || 'Pasangan',
+        score: quizScore,
+        total: QUIZ_BANK.length,
+        summary: quizScore === QUIZ_BANK.length ? 'Klop maksimal!' : 'Seru banget obrolannya!'
+      };
+      state.quiz.push(entry);
+      saveLocalState();
+      restartQuiz();
+      showToast('Skor kuis tersimpan');
+      await remotePost('saveQuizResult', entry);
+    }
+
+    function renderChallenges() {
+      const el = document.getElementById('challengeList');
+      el.innerHTML = state.challenges.map(ch => {
+        const isDone = ch.status === 'Selesai';
+        return `
+          <div style="padding:14px; border-radius:16px; background:var(--surface-soft); border:1px solid var(--border);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <span class="pill">${ch.category}</span>
+              <span class="pill ${isDone ? 'status-done' : ''}">${ch.status}</span>
+            </div>
+            <div style="font-weight:700; font-size:16px; margin-top:8px;">${ch.title}</div>
+            <p style="margin:4px 0 0; font-size:13px; color:var(--muted);">${ch.detail || ''}</p>
+            ${ch.completedNote ? `<p style="margin:6px 0 0; font-size:12px; color:var(--sage); font-weight:600;">Catatan: ${ch.completedNote}</p>` : ''}
+            <div class="row-actions">
+              <button class="btn btn-soft btn-sm" onclick="toggleChallenge('${ch.id}')">
+                ${isDone ? '↩️ Batalkan Selesai' : '✅ Tandai Selesai'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function handleAddChallenge(e) {
+      e.preventDefault();
+      const item = {
+        id: 'ch_' + Date.now(),
+        category: document.getElementById('chCategory').value,
+        title: document.getElementById('chTitle').value.trim(),
+        detail: document.getElementById('chDetail').value.trim(),
+        status: 'Belum Selesai',
+        completedNote: ''
+      };
+      state.challenges.unshift(item);
+      saveLocalState();
+      renderChallenges();
+      e.target.reset();
+      showToast('Tantangan baru ditambahkan');
+      await remotePost('addChallenge', item);
+    }
+
+    async function toggleChallenge(id) {
+      const ch = state.challenges.find(x => String(x.id) === String(id));
+      if (!ch) return;
+      const nextStatus = ch.status === 'Selesai' ? 'Belum Selesai' : 'Selesai';
+      const note = nextStatus === 'Selesai'
+        ? (prompt('Tulis catatan singkat momen kalian menyelesaikan tantangan ini (opsional):') || ch.completedNote || '')
+        : '';
+
+      ch.status = nextStatus;
+      ch.completedNote = note;
+      saveLocalState();
+      renderChallenges();
+      showToast('Status tantangan diperbarui');
+      await remotePost('updateChallengeStatus', { id: ch.id, status: nextStatus, completedNote: note });
+    }
+
+    function compressImageToDataUrl(file, maxWidth = 1100, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleAddMemory(e) {
+      e.preventDefault();
+      const btn = document.getElementById('saveMemoryBtn');
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+
+      try {
+        let photoUrl = '';
+        const fileInput = document.getElementById('memPhoto');
+        if (fileInput.files && fileInput.files[0]) {
+          const compressed = await compressImageToDataUrl(fileInput.files[0]);
+          photoUrl = compressed;
+          if (state.settings.scriptUrl) {
+            const uploadRes = await remotePost('uploadPhoto', {
+              base64Data: compressed,
+              mimeType: 'image/jpeg',
+              fileName: 'scrapbook_' + Date.now() + '.jpg'
+            });
+            if (uploadRes && uploadRes.photoUrl) {
+              photoUrl = uploadRes.photoUrl;
+            }
+          }
+        }
+
+        const item = {
+          id: 'mem_' + Date.now(),
+          date: document.getElementById('memDate').value,
+          title: document.getElementById('memTitle').value.trim(),
+          mood: document.getElementById('memMood').value,
+          tags: document.getElementById('memTags').value.trim(),
+          story: document.getElementById('memStory').value.trim(),
+          photoUrl: photoUrl
+        };
+
+        state.memories.unshift(item);
+        saveLocalState();
+        renderScrapbook();
+        e.target.reset();
+        showToast('Kenangan tersimpan di scrapbook');
+        await remotePost('addMemory', item);
+      } catch (err) {
+        showToast('Gagal menyimpan: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '💖 Simpan ke Scrapbook';
+      }
+    }
+
+    function renderScrapbook() {
+      const grid = document.getElementById('scrapbookGrid');
+      const fallbackImg = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
+          <rect width="600" height="360" fill="#fff2e6"/>
+          <circle cx="300" cy="155" r="46" fill="#ffd6ce"/>
+          <text x="300" y="168" font-size="38" text-anchor="middle">💕</text>
+          <text x="300" y="232" font-family="sans-serif" font-size="18" fill="#8c5a4a" text-anchor="middle">Kenangan Hangat Kita</text>
+        </svg>`
+      );
+
+      grid.innerHTML = state.memories.map(m => {
+        const tagsHtml = String(m.tags || '')
+          .split(',')
+          .map(t => t.trim())
+          .filter(Boolean)
+          .map(t => `<span class="pill">#${t}</span>`)
+          .join(' ');
+
+        return `
+          <article class="scrapbook-card">
+            <img class="scrapbook-photo" src="${m.photoUrl || fallbackImg}" alt="${m.title}" onerror="this.src='${fallbackImg}'" />
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <span class="washi">${m.mood || '🥰 Bahagia'}</span>
+              <span style="font-size:12px; color:var(--muted);">${m.date || ''}</span>
+            </div>
+            <h3 style="margin:4px 0 6px; font-size:18px;">${m.title}</h3>
+            <p style="margin:0 0 10px; font-size:13.5px; color:var(--muted);">${m.story}</p>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">${tagsHtml}</div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderMiniGames() {
+      document.getElementById('mostLikelyBox').textContent = MOST_LIKELY_LIST[mostLikelyIdx];
+      document.getElementById('scenarioBox').textContent = SCENARIO_LIST[scenarioIdx];
+    }
+
+    function nextMostLikely() {
+      mostLikelyIdx = (mostLikelyIdx + 1) % MOST_LIKELY_LIST.length;
+      renderMiniGames();
+    }
+
+    function nextScenario() {
+      scenarioIdx = (scenarioIdx + 1) % SCENARIO_LIST.length;
+      renderMiniGames();
+    }
+
+    function handleSaveSettings(e) {
+      e.preventDefault();
+      state.settings.scriptUrl = document.getElementById('cfgScriptUrl').value.trim();
+      state.settings.pin = document.getElementById('cfgPin').value.trim();
+      state.settings.coupleNames = document.getElementById('cfgNames').value.trim() || 'Kamu &amp; Pasangan';
+      state.settings.anniversaryDate = document.getElementById('cfgAnniv').value || '2025-02-14';
+      saveLocalState();
+      renderHeroAndProfile();
+      showToast('Pengaturan disimpan');
+      if (state.settings.scriptUrl) syncAllData();
+    }
+
+    async function remotePost(action, data = {}) {
+      const url = state.settings.scriptUrl;
+      if (!url) return null;
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action, pin: state.settings.pin || '', data })
+        });
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.error || 'Respons gagal');
+        setSyncBadge('ok', 'Tersinkron ke Google Sheets &amp; Drive');
+        return json;
+      } catch (err) {
+        setSyncBadge('err', 'Gagal sinkron • Tersimpan lokal');
+        return null;
+      }
+    }
+
+    async function initWorkspaceRemote() {
+      if (!state.settings.scriptUrl) {
+        showToast('Isi dulu URL Web App Google Apps Script di atas');
+        return;
+      }
+      setSyncBadge('', 'Menyiapkan tab &amp; folder...');
+      const res = await remotePost('initWorkspace', {});
+      if (res && res.ok) {
+        showToast('Tab &amp; folder Google Drive siap digunakan!');
+      }
+    }
+
+    async function syncAllData() {
+      const url = state.settings.scriptUrl;
+      if (!url) {
+        setSyncBadge('', 'Mode Lokal (Belum terhubung)');
+        showToast('Menampilkan data lokal');
+        return;
+      }
+      setSyncBadge('', 'Menyinkronkan...');
+      try {
+        const res = await fetch(`${url}?t=${Date.now()}`);
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.error || 'Gagal memuat');
+
+        if (Array.isArray(json.questions) && json.questions.length) state.questions = json.questions;
+        if (Array.isArray(json.challenges) && json.challenges.length) state.challenges = json.challenges;
+        if (Array.isArray(json.memories) && json.memories.length) state.memories = json.memories;
+        if (Array.isArray(json.quiz) && json.quiz.length) state.quiz = json.quiz;
+
+        saveLocalState();
+        renderAll();
+        setSyncBadge('ok', 'Tersinkron ke Google Sheets &amp; Drive');
+        showToast('Data berhasil disinkronkan');
+      } catch (err) {
+        setSyncBadge('err', 'Gagal memuat dari server');
+        showToast('Gagal sinkron: ' + err.message);
+      }
+    }
+
+    function renderAll() {
+      renderHeroAndProfile();
+      renderQuestions();
+      renderQuiz();
+      renderChallenges();
+      renderScrapbook();
+      renderMiniGames();
+    }
+
+    renderAll();
+    if (state.settings.scriptUrl) {
+      syncAllData();
+    }
+  </script>
+</body>
+</html>
